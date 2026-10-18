@@ -13,8 +13,7 @@ from config import (
 
 def get_all_playlist_tracks(access_token: str, playlist_id: str) -> list:
     """
-    Fetch all tracks from a playlist, using Spotify's playlist /items
-    where each item has { "item": { ... }, "added_at": ... }.
+    Fetch all tracks from a playlist, handling pagination, and save to a local JSON file.
     """
     all_tracks = []
     url = f"https://api.spotify.com/v1/playlists/{playlist_id}/items"
@@ -59,7 +58,7 @@ def get_all_playlist_tracks(access_token: str, playlist_id: str) -> list:
     return cleaned_tracks
 
 
-# --- Recently played (still uses "track") ---
+# Recently played (still uses "track" unlike playlist tracks)
 def get_all_recently_played(access_token: str, url: str) -> list:
     items = []
     headers = {"Authorization": f"Bearer {access_token}"}
@@ -105,7 +104,7 @@ def get_all_recently_played(access_token: str, url: str) -> list:
     return cleaned
 
 
-# --- Top tracks ---
+# Top tracks
 def get_top_items_user(access_token: str, item_type: str) -> list:
     
     items = []
@@ -150,7 +149,7 @@ def get_top_items_user(access_token: str, item_type: str) -> list:
     return cleaned
 
 
-# --- Local test driver ---
+# Run locally with a command line argument to fetch data
 if __name__ == "__main__":
     command = sys.argv[1]
     

@@ -14,10 +14,6 @@ from config import (
     TOKEN_PATH,      # only for local dev / init_auth
 )
 
-# ====================================
-# Authorization code URL (local dev)
-# ====================================
-
 def get_auth_scope_url():
     auth_client_id = os.getenv("SPOTIFY_CLIENT_ID")
     auth_client_secret = os.getenv("SPOTIFY_CLIENT_SECRET")
@@ -33,10 +29,6 @@ def get_auth_scope_url():
     }
     return SCOPE_AUTH_URL + "?" + urlencode(params)
 
-
-# ====================================
-# Authorize and save tokens (local / init_auth only)
-# ====================================
 
 def get_auth_tokens(code):
     auth_client_id = os.getenv("SPOTIFY_CLIENT_ID")
@@ -86,10 +78,6 @@ def save_tokens_file(tokens):
         json.dump(tokens, f)
 
 
-# ====================================
-# Refresh tokens (uses Secrets Manager)
-# ====================================
-
 def refresh_access_tokens(
     refresh_token: str,
     client_id: str,
@@ -124,10 +112,6 @@ def refresh_access_tokens(
     }
 
     return new_tokens
-
-# ====================================
-# Main access‑token orchestrator
-# ====================================
 
 def get_access_tokens() -> str:
     client_id = os.getenv("SPOTIFY_CLIENT_ID")

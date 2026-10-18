@@ -2,7 +2,7 @@ import duckdb
 from pathlib import Path
 import sys, os
 
-#Valid Endpoints for load to duckdb stage. 
+#Endpoints for load to duckdb. 
 VALID_ENDPOINTS = ["recently_played", "top_tracks", "playlist_tracks"]
 
 base_path = (Path(__file__).parent.parent / "data/raw")
