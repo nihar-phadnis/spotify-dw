@@ -2,6 +2,7 @@ import base64
 import json
 import os
 import time
+import pandas as pd
 from urllib.parse import urlencode
 
 import requests
