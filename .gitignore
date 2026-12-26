@@ -216,7 +216,12 @@ dbt_spotify/profiles.yml
 token.json
 spotify.duckdb
 dev.duckdb
+spotify_aws_costs.xlsx
 
 .vscode/
 Spotify data pipeline - project timetable.md
 .DS_Store
+
+# All notebooks and eda
+*.ipynb 
+new_main.py

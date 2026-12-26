@@ -1,18 +1,18 @@
-import pandas as pd
-import requests, time
-from urllib.parse import urlencode
 import base64
-import webbrowser
-import json, os
-from dotenv import load_dotenv
+import json
+import os
+import time
+from urllib.parse import urlencode
 
+import requests
 from config import (
     REDIRECT_URL,
-    SCOPES,
     SCOPE_AUTH_URL,
+    SCOPES,
     TOKEN_AUTH_URL,
-    TOKEN_PATH,      # only for local dev / init_auth
+    TOKEN_PATH,  # only for local dev / init_auth
 )
+
 
 def get_auth_scope_url():
     auth_client_id = os.getenv("SPOTIFY_CLIENT_ID")
@@ -70,7 +70,7 @@ def load_tokens_file():
     try:
         with open(TOKEN_PATH) as f:
             return json.load(f)
-    except:
+    except(FileNotFoundError, json.decoder.JSONDecodeError):
         return {"access_token": "", "refresh_token": "", "expires_at": 0}
 
 def save_tokens_file(tokens):

@@ -1,10 +1,9 @@
-import os, json
+import os
 import webbrowser
 
-from dotenv import load_dotenv
 from auth import get_auth_scope_url, get_auth_tokens
-from config import TOKEN_PATH
-    
+from dotenv import load_dotenv
+
 
 def run_init_auth():
     load_dotenv()
