@@ -1,6 +1,8 @@
-import duckdb
+import os
+import sys
 from pathlib import Path
-import sys, os
+
+import duckdb
 
 #Endpoints for load to duckdb. 
 VALID_ENDPOINTS = ["recently_played", "top_tracks", "playlist_tracks"]

@@ -1,15 +1,15 @@
 import json
-import requests
-import os, sys
+import os
+import sys
 
+import requests
 from auth import get_access_tokens
 from config import (
     load_timestamp,
     local_file_path,
     url_recently_played,
-    datetime,
-    timezone,
 )
+
 
 def get_all_playlist_tracks(access_token: str, playlist_id: str) -> list:
     """
@@ -134,7 +134,7 @@ def get_top_items_user(access_token: str, item_type: str) -> list:
                 "duration": item.get("duration_ms"),
                 "artist_id": [artist.get("id") for artist in item.get("artists", [])],
                 "artist": [artist.get("name") for artist in item.get("artists", [])],
-                "load_timestamp": load_timestamp,
+                "load_timestamp": load_timestamp
             }
         )
 
@@ -156,7 +156,7 @@ if __name__ == "__main__":
     access_token = get_access_tokens()
     
     if command == "playlist_tracks":
-        playlist_id = os.getenv("playlist_id")
+        playlist_id = os.getenv("SPOTIFY_PLAYLIST_ID")
         get_all_playlist_tracks(access_token, playlist_id)
 
     elif command == "recently_played":
